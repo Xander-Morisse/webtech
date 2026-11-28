@@ -43,6 +43,8 @@
 
 /* === base === */
 body{
+    display: flex;
+    flex-direction: column;
     font-family: var(--font-text);
     background-color: var(--surface);
     font-size: var(--text-m);
@@ -120,6 +122,30 @@ main{
             border: 2px solid var(--surface);
         }
     }
-    
+    .diensten{
+        padding-left: var(--space-l);
+        padding-bottom: var(--space-xl);
+        h2 {
+            font-family: var(--font-head);
+            font-size: var(--text-xl);
+            padding-bottom:var(--space-m);
+        }
+        .kaarten{
+            padding:0;
+            display: grid;
+            gap: var(--space-m);
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .kaart{
+            padding: var(--space-m);
+            list-style: none;
+            border: 1px dotted black;
+            border-radius: var(--corner);
+
+        }
+    }
+    footer{
+        margin-top: auto;
+    }
 }
 
