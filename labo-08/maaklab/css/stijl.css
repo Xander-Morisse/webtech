@@ -2,18 +2,124 @@
 
 /* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
 :root {
-
+    --surface: hsl(210 20% 97%);
+    --ink: hsl(215 30% 14%);
+    --muted: hsl(215 10% 42%);
+    --accent: hsl(215 70% 40%);
+    --darkaccent: hsl(215 70% 30%);
+    --line: hsl(210 15% 84%);
+    --corner: 0.5rem;
+    --duur: 200ms;
+    --curve: ease-out;
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+    --font: Atkinson Hyperlegible;
 }
 
 /* === base === */
+body{
+    background-color: var(--surface);
+    font-family: var(--font);
+    height:100vh;
+    display: flex;
+    flex-direction: column;
+    header{
+        border-bottom: 1px solid var(--line);
+        padding: var(--space-m) var(--space-l);
+        .naam{font-size: var(--text-l); font-weight: 700;}
+        display: flex;
+        justify-content: space-between;
+        ul{
+            display: flex;
+            gap: var(--space-m);
+            margin: 0;
+            padding: 0;
+            li{
+                list-style: none;
+                padding-bottom: var(--space-xs);
+                padding-top: var(--space-xs);
+                margin:0;
+                a{
+                    position: relative;
+                    font-weight:700;
+                    color:var(--ink);
+                    text-decoration: none;
+                    transition: color var(--duur) var(--curve);
+                }
+            }
+        }
+    }
+    main{
+        padding: var(--space-xl) var(--space-l);
+        max-width: 80rem;
+        align-self: center;
+        h2{
+            font-size: var(--text-xl);
+            padding-bottom: var(--space-s);
+            &::after{
+                content: "";
+                display: block;
+                width: 3rem;
+                height: 0.25rem;
+                margin-top: var(--space-s);
+                background-color: var(--accent);
+            }
+        }
+        .kaarten{
+            padding:0;
+            margin:0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-l);
+        }
+        .kaart{
+            display:flex;
+            flex-direction: column;
+            gap: var(--space-s);
+            list-style: none;
+            max-width: 15rem;
+            background-color: white;
+            border-radius: var(--corner);
+            border: 1px solid var(--line);
+            padding: var(--space-m);
+            
+        }
 
+    }
+}
 /* === header: links with an underline that grows from the left (8.3, 8.6) === */
-
+header ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duur) var(--curve);
+}
+header ul li a:focus {
+    color: var(--accent);
+}
+header ul li a:focus::after {
+    transform: scaleX(1);
+}
 /* === cards: transition on the base state (8.2), lift on hover and focus-within === */
 
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
-
+    header ul li a:hover { color: var(--accent); }
+    header ul li a:hover::after { transform: scaleX(1); }
 }
 
 /* === footer === */
