@@ -2,13 +2,58 @@
 
 /* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
 :root {
-
+    --surface: hsl(40 30% 96%);
+    --bord: hsl(28 35% 58%);
+    --paper: hsl(50 90% 90%);
+    --ink: hsl(25 30% 15%);
+    --muted: hsl(25 15% 35%);
+    --accent:hsl(355 70% 42%);
+    --font-head: Fraunces;
+    --font-text: Atkinson Hyperlegible;
+    --height: 1.5;
+    --duur: 200ms;
+    --curve: ease-out;
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
 }
 
 /* === base, header === */
-
+body{
+    background-color: var(--surface);
+    font-family: var(--font-text);
+}
+header{
+    padding: var(--space-l);
+    .naam{
+        font-size: var(--text-s);
+        color: var(--muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+    }
+    h1 {
+        font-family: var(--font-head);
+        font-size: var(--text-xxl);
+        line-height: 1.1;
+    }
+}
 /* === the board: a grid of notes === */
-
+.bord{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(14rem, 1fr));
+    gap: var(--space-l);
+    background-color: var(--bord);
+    padding: var(--space-xl) var(--space-l);
+    list-style: none;
+}
 /* === a note: the transition on the base state (8.2); every note turned a little (8.3) === */
 
 /* === the pin: a pseudo-element centred on the top edge (8.6, 8.3) === */
